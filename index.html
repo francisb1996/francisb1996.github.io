@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--go:#ffc83d;--ink:#fff}
+:root{color-scheme:dark;--lift:0 22px 44px -14px #0009,0 6px 14px -4px #0005;--glow:0 0 64px -2px var(--sh),0 12px 26px -8px #000d;--go:#ffc83d;--ink:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:#170b22;color:var(--ink);font:400 17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
@@ -32,7 +32,7 @@ h2{font-size:26px;line-height:1.15;font-weight:600}
 .play:hover{background:#ffd86f}
 .line{border-color:currentColor}
 .line:hover{background:#ffffff22}
-.clip{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#000}
+.clip{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#000;box-shadow:var(--lift)}
 
 /* home */
 .night{background:#000;text-align:center;padding-block:clamp(10px,2vw,28px) 8px}
@@ -47,17 +47,17 @@ h2{font-size:26px;line-height:1.15;font-weight:600}
 .zone.flip .media{order:2}
 .zone .logo{width:min(330px,78%);margin-bottom:18px}
 .media{position:relative}
-.who{position:absolute;pointer-events:none}
-.space{position:relative;background:linear-gradient(#000,#150a26 40%,#1c1440)}
+.who{position:absolute;pointer-events:none;filter:drop-shadow(0 10px 12px var(--sh2,#0006))}
+.space{--sh:#a274ff8c;--lift:var(--glow);position:relative;background:linear-gradient(#000,#150a26 40%,#1c1440)}
 .star{position:absolute;border-radius:50%;background:#f1e2ff}
 .sky .zone{padding-top:14px}
-.sky{background:linear-gradient(#62cdf0,#8bdcf5 70%,#b5ebfa);color:#10283a}
+.sky{--lift:0 22px 44px -14px #0e4a6e99,0 6px 14px -4px #0e4a6e55;--sh2:#0e4a6e55;background:linear-gradient(#62cdf0,#8bdcf5 70%,#b5ebfa);color:#10283a}
 .sky .line:hover{background:#10283a18}
 .sea{height:clamp(70px,9vw,120px);display:block;width:100%;background:#b5ebfa}
-.deep{background:linear-gradient(#1f6fae,#0f3f7c 28%,#06183a 66%,#040b1c)}
+.deep{--sh:#4fb6ff7a;--lift:var(--glow);background:linear-gradient(#1f6fae,#0f3f7c 28%,#06183a 66%,#040b1c)}
 .who.astro{width:25%;right:-5%;bottom:-13%}
 .who.jelly{width:15%;left:-4%;bottom:-9%}
-.who.hen{width:20%;left:-5%;bottom:-12%}
+.who.hen{width:25%;left:-7%;bottom:-16%}
 .who.loaf{width:27%;right:-6%;bottom:-15%;transform:scaleX(-1)}
 .pals{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
 .pals img{height:44px;width:auto}
@@ -78,7 +78,7 @@ h2{font-size:26px;line-height:1.15;font-weight:600}
 .then{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-bottom:60px}
 .then h2{grid-column:1/-1}
 .then figure{margin:0}
-.then img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:#26262e}
+.then img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:#26262e;box-shadow:var(--lift)}
 .then figcaption{margin-top:8px}
 @media(max-width:760px){
 .zone .wrap,.zone.flip .wrap,#g .head,#g .facts{grid-template-columns:minmax(0,1fr)}
@@ -149,7 +149,7 @@ spin.onended=()=>turn.play().then(()=>spin.style.visibility='hidden').catch(()=>
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)still();
 const seen=new IntersectionObserver(es=>{for(const e of es){if((e.target===spin)===spin.ended&&(e.target===spin||e.target===turn))continue;if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.play().catch(x=>{if(e.target===spin&&x.name==='NotAllowedError')still()});else e.target.pause()}},{threshold:.25});
 const route=()=>{const h=location.hash.slice(1),k=G[h]?h:null,v=k?'g':'a';
- if(k){const g=G[k];$('#g').style.cssText=`--a:${g.a};--t:${g.t}`;
+ if(k){const g=G[k];$('#g').style.cssText=`--a:${g.a};--t:${g.t}`+({'brave-chicken':';--lift:0 22px 44px -14px #0e4a6e99,0 6px 14px -4px #0e4a6e55','mad-riff':';--sh:#a274ff8c;--lift:var(--glow)',loafie:';--sh:#4fb6ff7a;--lift:var(--glow)'}[k]);
   $('#g').innerHTML=`<div class="wrap"><a class="back" href="#a">All games</a><div class="head">${clip(k)}<div>${logo(k)}<p>${g.line}</p><div class="btns">${play(k)}${['Windows','Linux'].map(o=>`<a class="btn line" href="https://github.com/francisb1996/${g.get}-${o}.zip" aria-label="Download for ${o}">${o}</a>`).join('')}</div></div></div>
   <div class="facts"><div><h2>The game</h2><ul>${g.points.map(p=>`<li>${p}</li>`).join('')}</ul></div><div><h2>Controls</h2><dl>${g.how.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div><div><h2>Made by</h2><p>${g.by}</p><p>Made for ${g.jam}, rebuilt in Godot in 2026.</p></div></div>
   <div class="then"><h2>Then and now</h2><figure><img src="img/${k}-old.jpg" alt="The original"><figcaption>${g.old}</figcaption></figure><figure><img src="img/${k}.jpg" alt="The rebuilt game"><figcaption>The 2026 rebuild.</figcaption></figure></div></div>`}
