@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--lift:0 22px 44px -14px #0009,0 6px 14px -4px #0005;--glow:0 0 64px -2px var(--sh),0 12px 26px -8px #000d;--go:#ffc83d;--ink:#fff}
+:root{color-scheme:dark;--lift:0 22px 44px -14px #0009,0 6px 14px -4px #0005;--go:#ffc83d;--ink:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:#170b22;color:var(--ink);font:400 17px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip}
@@ -28,9 +28,9 @@ h2{font-size:26px;line-height:1.15;font-weight:600}
 .view.on{display:block}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .btn{font:600 18px/1 Fredoka,system-ui,sans-serif;min-height:48px;padding:0 22px;border-radius:14px;border:2px solid transparent;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;background:none;color:inherit}
-.play{background:var(--go);color:#231500}
+.play{background:var(--go);color:#231500;border-color:var(--lip,#8a5c00);box-shadow:0 4px 0 var(--lip,#8a5c00)}
 .play:hover{background:#ffd86f}
-.sky .play,#g[data-k=brave-chicken] .play{border-color:#10283a;box-shadow:0 4px 0 #10283a}
+.sky .play,#g[data-k=brave-chicken] .play{--lip:#10283a}
 .line{border-color:currentColor}
 .line:hover{background:#ffffff22}
 .clip{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#000;box-shadow:var(--lift)}
@@ -39,23 +39,27 @@ h2{font-size:26px;line-height:1.15;font-weight:600}
 .night{background:#000;text-align:center;padding-block:clamp(10px,2vw,28px) 8px}
 .splash{position:relative;width:min(820px,100%);aspect-ratio:1050/570;margin-inline:auto}
 .splash video{position:absolute;inset:0;width:100%;height:100%}
+.splash.free{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.splash.held{cursor:grabbing}
+.shelf{position:relative;text-align:center;font-size:clamp(30px,4vw,44px);padding-top:clamp(40px,5vw,72px)}
+.shelf+.zone{padding-top:clamp(20px,3vw,40px)}
 .night p{max-width:46ch;margin:4px auto 20px;font-size:19px;color:#e9dcc8;text-wrap:balance}
-.dawn{height:clamp(150px,24vw,300px);background:linear-gradient(#1c1440,#54407a 28%,#c9798a 52%,#f6bd93 70%,#b9dfe6 88%,#62cdf0)}
+.dawn{height:clamp(96px,15vw,190px);background:linear-gradient(#1c1440,#54407a 28%,#c9798a 52%,#f6bd93 70%,#b9dfe6 88%,#62cdf0)}
 .zone{position:relative;padding-block:clamp(36px,6vw,84px)}
 .deep{padding-bottom:clamp(70px,8vw,120px)}
-.zone .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.zone .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,6.5vw,110px);align-items:center}
 .zone.flip .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
 .zone.flip .media{order:2}
 .zone .logo{width:min(330px,78%);margin-bottom:18px}
 .media{position:relative}
 .who{position:absolute;pointer-events:none;filter:drop-shadow(0 10px 12px var(--sh2,#0006))}
-.space{--sh:#a274ff8c;--lift:var(--glow);position:relative;background:linear-gradient(#000,#150a26 40%,#1c1440)}
+.space{--sh:#a274ff8c;--lift:0 0 60px -4px var(--sh),0 24px 44px -12px #000e,0 8px 16px -4px #000b;position:relative;background:linear-gradient(#000,#150a26 40%,#1c1440)}
 .star{position:absolute;border-radius:50%;background:#f1e2ff}
 .sky .zone{padding-top:14px}
 .sky{--lift:0 22px 44px -14px #0e4a6e99,0 6px 14px -4px #0e4a6e55;--sh2:#0e4a6e55;background:linear-gradient(#62cdf0,#8bdcf5 70%,#b5ebfa);color:#10283a}
 .sky .line:hover{background:#10283a18}
 .sea{height:clamp(70px,9vw,120px);display:block;width:100%;background:#b5ebfa}
-.deep{--sh:#4fb6ff7a;--lift:var(--glow);background:linear-gradient(#1f6fae,#0f3f7c 28%,#06183a 66%,#040b1c)}
+.deep{--sh:#4fb6ff7a;--lift:0 0 60px -4px var(--sh),0 24px 44px -12px #000e,0 8px 16px -4px #000b;background:linear-gradient(#1f6fae,#0f3f7c 28%,#06183a 66%,#040b1c)}
 .who.astro{width:25%;right:-5%;bottom:-13%}
 .who.jelly{width:15%;left:-4%;bottom:-9%}
 .who.hen{width:25%;left:-7%;bottom:-16%}
@@ -70,7 +74,7 @@ h2{font-size:26px;line-height:1.15;font-weight:600}
 #g .back{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-block:10px;font-weight:600;text-decoration:none}
 #g .back svg{width:20px;height:20px}
 #g .back:hover span{text-decoration:underline}
-#g .head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+#g .head{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,5.5vw,96px);align-items:center}
 #g .logo{width:min(320px,74%);margin-bottom:16px}
 #g .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;padding-block:44px}
 #g ul{margin:10px 0 0;padding-left:20px}
@@ -105,10 +109,10 @@ h2{font-size:26px;line-height:1.15;font-weight:600}
 <body>
 <main id="va" class="view on">
   <header class="night"><div class="wrap">
-    <h1 class="splash"><video src="clips/splash-loop.mp4" muted loop playsinline preload="auto" aria-hidden="true"></video><video class="first" src="clips/splash.mp4" muted playsinline preload="auto" aria-label="Loafie Studio"></video></h1>
+    <h1 class="splash"><video class="turn" src="clips/splash-spin.mp4" muted playsinline preload="auto" aria-hidden="true"></video><video class="first" src="clips/splash.mp4" muted playsinline preload="auto" aria-label="Loafie Studio"></video></h1>
     <p>Loafie Studio is Brad Francis, making games alone and with friends. Everything here runs in a browser, on a computer or a phone</p>
   </div></header>
-  <div class="space"><section class="zone" data-zone="mad-riff"></section></div>
+  <div class="space"><div class="wrap"><h2 class="shelf">Games</h2></div><section class="zone" data-zone="mad-riff"></section></div>
   <div class="dawn"></div>
   <div class="sky"><section class="zone flip" data-zone="brave-chicken"></section></div>
   <svg class="sea" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#4fa3d6" d="M0 42Q150 6 300 42T600 42T900 42T1200 42V101H0Z"/><path fill="#1f6fae" d="M0 68Q100 40 200 68T400 68T600 68T800 68T1000 68T1200 68V101H0Z"/></svg>
@@ -121,7 +125,7 @@ h2{font-size:26px;line-height:1.15;font-weight:600}
 {
 const crew='Brad Francis, Geoff Bantle, Kat Powell, Mike Slivka';
 const G={
- 'brave-chicken':{name:'Brave Chicken',url:'https://francisb1996.github.io/brave-chicken-dx/',get:'brave-chicken-dx/releases/latest/download/BraveChicken',jam:'Global Game Jam 2022',by:crew+'. Farm models by EdwinRC (CC BY 4.0, changed)',
+ 'brave-chicken':{name:'Brave Chicken',url:'https://francisb1996.github.io/brave-chicken-dx/',get:'brave-chicken-dx/releases/latest/download/BraveChicken',jam:'Global Game Jam 2022',by:crew,credit:'Farm models by EdwinRC (CC BY 4.0, changed)',
   line:'3D platformer about a hen rounding up her 12 lost chicks on the climb to the nest',a:'#7ad5f3',t:'#10283a',
   who:'<img class="who hen" src="img/hen.png" alt="">',
   points:['Double jump, dash, and egg the bees','Saws, spikes, springs and a long way down','Hen houses are checkpoints, if you want them','Five medals, one for getting home under 1:30'],
@@ -130,7 +134,7 @@ const G={
  'mad-riff':{name:'Mad Riff III',url:'https://francisb1996.github.io/mad-riff-3/',get:'mad-riff-3/releases/latest/download/MadRiff3',jam:'Global Game Jam 2020',by:crew,
   line:'Ship repair game: weld hull leaks and fight off aliens through five jumps to Earth',a:'#2c1640',t:'#fff',
   who:'<img class="who jelly" src="img/jelly.png" alt=""><img class="who astro" src="img/astro.png" alt="">',
-  points:['Weld the holes in the hull shut','Jellies chew on your machines. Chase them off','Switch the gravity off and the jellies let go','Keep the ship alive long enough for each jump'],
+  points:['Weld the holes in the hull shut','Jellies chew on your machines, so chase them off','Switch the gravity off and the jellies let go','Keep the ship alive long enough for each jump'],
   how:[['Keyboard','Keys are shown in the game'],['Controller','Supported'],['Phone','Touch, upright or sideways']],
   old:'The Global Game Jam 2020 version, where you could not win and the jellies could not be stopped'},
  'loafie':{name:'Loafie Formies',url:'https://francisb1996.github.io/loafie-formies-dx/',get:'loafie-formies-dx/releases/latest/download/LoafieFormies',jam:'Global Game Jam 2019',by:'Team Fancy Guppie',
@@ -146,25 +150,39 @@ const logo=k=>`<img class="logo" src="img/${k}-logo.png" alt="${G[k].name}">`;
 const play=k=>`<a class="btn play" href="${G[k].url}">Play</a>`;
 for(const z of document.querySelectorAll('[data-zone]')){const k=z.dataset.zone,g=G[k];
  z.innerHTML=`<div class="wrap"><div class="media">${clip(k)}${g.who}</div><div class="words">${logo(k)}<p>${g.line}</p>${g.extra||''}<div class="btns">${play(k)}<a class="btn line" href="#${k}">More</a></div></div></div>`}
-// the logo: the splash once, then a turn again and again; a still where video may not play
-const spin=$('.splash .first'),turn=spin.previousSibling,still=()=>{spin.poster='img/splash.png';spin.load()};
-spin.onended=()=>turn.play().then(()=>spin.style.visibility='hidden').catch(()=>{});
+// the logo: the splash turns once and rests. A click turns it once more; a drag turns it by hand.
+// The free turn is one clip of N even steps, every frame a keyframe, so any angle is a seek.
+const spin=$('.splash .first'),turn=$('.splash .turn'),logoBox=$('.splash'),N=180,still=()=>{spin.poster='img/splash.png';spin.load()};
+let ang=0,want=null,anim=null;
+const show=a=>{ang=a;want=(Math.round(((a%1)+1)%1*N)%N+.5)/30;if(!turn.seeking)turn.currentTime=want};
+turn.addEventListener('seeked',()=>{if(want!==null&&Math.abs(turn.currentTime-want)>.001)turn.currentTime=want;else if(spin.style.visibility!=='hidden'&&spin.ended){spin.style.visibility='hidden';logoBox.classList.add('free')}});
+spin.onended=()=>show(1/N/2);
+const ease=t=>t*t*t*(t*(6*t-15)+10);
+const spinOnce=()=>{cancelAnimationFrame(anim);const a0=ang,a1=Math.round(ang)+1,t0=performance.now(),ms=3200;
+ const step=n=>{const t=Math.min((n-t0)/ms,1);show(a0+(a1-a0)*ease(t));if(t<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+let grab=null;
+logoBox.addEventListener('pointerdown',e=>{if(!logoBox.classList.contains('free')||e.button)return;cancelAnimationFrame(anim);grab={x:e.clientX,a:ang,moved:false,id:e.pointerId}});
+logoBox.addEventListener('pointermove',e=>{if(!grab||e.pointerId!==grab.id)return;const dx=e.clientX-grab.x;
+ if(!grab.moved&&Math.abs(dx)>5){grab.moved=true;logoBox.classList.add('held');try{logoBox.setPointerCapture(e.pointerId)}catch{}}
+ if(grab.moved)show(grab.a-dx/logoBox.clientWidth)});
+const letGo=e=>{if(!grab||e.pointerId!==grab.id)return;const g=grab;grab=null;logoBox.classList.remove('held');if(!g.moved&&e.type==='pointerup')spinOnce()};
+logoBox.addEventListener('pointerup',letGo);logoBox.addEventListener('pointercancel',letGo);
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)still();
-const seen=new IntersectionObserver(es=>{for(const e of es){if((e.target===spin)===spin.ended&&(e.target===spin||e.target===turn))continue;if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.play().catch(x=>{if(e.target===spin&&x.name==='NotAllowedError')still()});else e.target.pause()}},{threshold:.25});
+const seen=new IntersectionObserver(es=>{for(const e of es){if(e.target===spin&&spin.ended)continue;if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.play().catch(x=>{if(e.target===spin&&x.name==='NotAllowedError')still()});else e.target.pause()}},{threshold:.25});
 history.scrollRestoration='manual';let was=null,homeY=0,fromHome=false;
 $('#g').addEventListener('click',e=>{if(e.target.closest('.back')&&fromHome){e.preventDefault();history.back()}});
 const route=()=>{const h=location.hash.slice(1),k=G[h]?h:null,v=k?'g':'a';
  if(was==='a'&&v==='g'){homeY=scrollY;fromHome=true}else if(v==='a')fromHome=false;
- if(k){const g=G[k];$('#g').dataset.k=k;$('#g').style.cssText=`--a:${g.a};--t:${g.t}`+({'brave-chicken':';--lift:0 22px 44px -14px #0e4a6e99,0 6px 14px -4px #0e4a6e55','mad-riff':';--sh:#a274ff8c;--lift:var(--glow)',loafie:';--sh:#4fb6ff7a;--lift:var(--glow)'}[k]);
+ if(k){const g=G[k];$('#g').dataset.k=k;$('#g').style.cssText=`--a:${g.a};--t:${g.t}`+({'brave-chicken':';--lift:0 22px 44px -14px #0e4a6e99,0 6px 14px -4px #0e4a6e55','mad-riff':';--sh:#a274ff8c;--lift:0 0 60px -4px var(--sh),0 24px 44px -12px #000e,0 8px 16px -4px #000b',loafie:';--sh:#4fb6ff7a;--lift:0 0 60px -4px var(--sh),0 24px 44px -12px #000e,0 8px 16px -4px #000b'}[k]);
   $('#g').innerHTML=`<div class="wrap"><a class="back" href="#a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></a><div class="head">${clip(k)}<div>${logo(k)}<p>${g.line}</p><div class="btns">${play(k)}${['Windows','Linux'].map(o=>`<a class="btn line" href="https://github.com/francisb1996/${g.get}-${o}.zip" aria-label="Download for ${o}">${o}</a>`).join('')}</div></div></div>
-  <div class="facts"><div><h2>The game</h2><ul>${g.points.map(p=>`<li>${p}</li>`).join('')}</ul></div><div><h2>Controls</h2><dl>${g.how.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div><div><h2>Made by</h2><p>${g.by}</p><p>Made for ${g.jam}, rebuilt in Godot in 2026.</p></div></div>
+  <div class="facts"><div><h2>The game</h2><ul>${g.points.map(p=>`<li>${p}</li>`).join('')}</ul></div><div><h2>Controls</h2><dl>${g.how.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div><div><h2>Made by</h2><p>${g.by}</p>${g.credit?`<p>${g.credit}</p>`:''}<p>Made for ${g.jam}, rebuilt in Godot in 2026</p></div></div>
   <div class="then"><h2>Then and now</h2><figure><img src="img/${k}-then.jpg" alt="The original"><figcaption>${g.old}</figcaption></figure><figure><img src="img/${k}-now.jpg" alt="The rebuilt game"><figcaption>The 2026 rebuild</figcaption></figure></div></div>`}
  for(const m of document.querySelectorAll('.view'))m.classList.toggle('on',m.id===(v==='g'?'g':'v'+v));
- seen.disconnect();document.querySelectorAll('.view.on video').forEach(x=>seen.observe(x));
+ seen.disconnect();document.querySelectorAll('.view.on video:not(.turn)').forEach(x=>seen.observe(x));
  scrollTo({top:v==='a'&&was==='g'?homeY:0,behavior:'instant'});was=v};
 // stars, kept clear of the words
 const sky=$('.space'),stars=()=>{sky.querySelectorAll('.star').forEach(x=>x.remove());const o=sky.getBoundingClientRect();if(!o.width)return;
- const busy=[...sky.querySelectorAll('h1,nav,.words')].map(x=>x.getBoundingClientRect());let n=7;const rnd=()=>(n=n*16807%2147483647)/2147483647;
+ const busy=[...sky.querySelectorAll('h1,h2,nav,.words')].map(x=>x.getBoundingClientRect());let n=7;const rnd=()=>(n=n*16807%2147483647)/2147483647;
  for(let i=0;i<110;i++){const x=rnd()*(o.width-4),y=rnd()*o.height,d=1+rnd()*2.4;if(busy.some(b=>x>b.left-o.left-8&&x<b.right-o.left+8&&y>b.top-o.top-8&&y<b.bottom-o.top+8))continue;
   const e=document.createElement('i');e.className='star';e.style.cssText=`left:${x}px;top:${y}px;width:${d}px;height:${d}px`;sky.prepend(e)}};
 const watch=new ResizeObserver(stars);watch.observe(sky);
