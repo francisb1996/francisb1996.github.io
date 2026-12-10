@@ -52,6 +52,12 @@ h2{font-size:26px;line-height:1.15;font-weight:600}
 .zone.flip .media{order:2}
 .zone .logo{width:min(330px,78%);margin-bottom:18px}
 .media{position:relative}
+.to{display:block;width:fit-content;border-radius:18px}
+.media .to{width:auto}
+.to .clip,.to .logo{transition:transform .2s}
+.to:hover .clip{transform:scale(1.015)}
+.to:hover .logo{transform:scale(1.04)}
+@media(max-width:760px){.words .to{margin-inline:auto}}
 .who{position:absolute;pointer-events:none;filter:drop-shadow(0 10px 12px var(--sh2,#0006))}
 .space{--sh:#a274ff8c;--lift:0 0 60px -4px var(--sh),0 24px 44px -12px #000e,0 8px 16px -4px #000b;position:relative;background:linear-gradient(#000,#150a26 40%,#1c1440)}
 .star{position:absolute;border-radius:50%;background:#f1e2ff}
@@ -149,7 +155,7 @@ const clip=k=>`<video class="clip" src="clips/${k}.mp4" poster="img/${k}.jpg" mu
 const logo=k=>`<img class="logo" src="img/${k}-logo.png" alt="${G[k].name}">`;
 const play=k=>`<a class="btn play" href="${G[k].url}">Play</a>`;
 for(const z of document.querySelectorAll('[data-zone]')){const k=z.dataset.zone,g=G[k];
- z.innerHTML=`<div class="wrap"><div class="media">${clip(k)}${g.who}</div><div class="words">${logo(k)}<p>${g.line}</p>${g.extra||''}<div class="btns">${play(k)}<a class="btn line" href="#${k}">More</a></div></div></div>`}
+ z.innerHTML=`<div class="wrap"><div class="media"><a class="to" href="#${k}" aria-label="More about ${g.name}">${clip(k)}</a>${g.who}</div><div class="words"><a class="to" href="#${k}">${logo(k)}</a><p>${g.line}</p>${g.extra||''}<div class="btns">${play(k)}<a class="btn line" href="#${k}">More</a></div></div></div>`}
 // the logo: the splash turns once and rests. A click turns it once more; a drag turns it by hand.
 // The free turn is one clip of N even steps, every frame a keyframe, so any angle is a seek.
 const spin=$('.splash .first'),turn=$('.splash .turn'),logoBox=$('.splash'),N=180,still=()=>{spin.poster='img/splash.png';spin.load()};
